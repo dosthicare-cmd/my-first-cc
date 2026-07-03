@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:5173/api/llm-status\" -UseBasicParsing -TimeoutSec 5 -Headers @{\"Accept\" = \"application/json\"}; \"Status: $\\($r.StatusCode\\)\"; \"Type: $\\($r.Headers['Content-Type']\\)\"; $r.Content.Substring\\(0, [Math]::Min\\(200, $r.Content.Length\\)\\) } catch { \"Error: $_\" })",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:5173/api/llm-status\" -UseBasicParsing -TimeoutSec 5; \"Status: $\\($r.StatusCode\\)\"; \"Content: $\\($r.Content\\)\" } catch { \"Error: $_\" })",
+      "PowerShell(Start-Sleep -Seconds 3; try { $r = Invoke-WebRequest -Uri \"http://localhost:5173/api/llm-status\" -UseBasicParsing -TimeoutSec 5; \"Status: $\\($r.StatusCode\\)\"; \"Content: $\\($r.Content.Substring\\(0, [Math]::Min\\(100, $r.Content.Length\\)\\)\\)\" } catch { \"Error: $_\" })",
+      "PowerShell(Start-Sleep -Seconds 3; try { $r = Invoke-WebRequest -Uri \"http://localhost:5173/api/llm-status\" -UseBasicParsing -TimeoutSec 5; \"OK\" } catch { \"Err: $_\" })",
+      "PowerShell(Start-Sleep -Seconds 3; try { $r = Invoke-WebRequest -Uri \"http://localhost:5173/api/llm-status\" -UseBasicParsing -TimeoutSec 5; \"Status: $\\($r.StatusCode\\)\"; \"Type: $\\($r.Headers['Content-Type']\\)\"; \"Body: $\\($r.Content\\)\" } catch { \"Error: $_\" })",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:5173/api/test-llm\" -Method POST -UseBasicParsing -TimeoutSec 30; \"Status: $\\($r.StatusCode\\)\"; \"Body: $\\($r.Content\\)\" } catch { \"Error: $\\($_.Exception.Response.StatusCode.value__\\); Body: $\\($_.Exception.Message\\)\" })",
+      "PowerShell($body = @{traitName='温柔倾听'; systemPrompt='你是私密日记App里的一名AI粉丝，特征类型是「温柔倾听」。少评判，先接住你的情绪。说话风格：温柔、短句、先共情再轻轻问一句。对象：中国初高中青少年。要求：用简体中文；像社交媒体评论，1-3句，口语化；不要自称AI/机器人。'; postContent='今天数学考砸了，觉得自己好没用'} | ConvertTo-Json -Compress; try { $r = Invoke-WebRequest -Uri \"http://localhost:5173/api/reply\" -Method POST -Body $body -ContentType \"application/json\" -UseBasicParsing -TimeoutSec 30; \"Status: $\\($r.StatusCode\\)\"; \"Body: $\\($r.Content\\)\" } catch { \"Error: $\\($_.Exception.Response.StatusCode.value__\\); $\\($_.Exception.Message\\)\" })",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:5173/api/llm-status\" -UseBasicParsing -TimeoutSec 3; $r.Content } catch { \"Server not running: $_\" })",
+      "PowerShell(Get-Command *)",
+      "PowerShell(npm ls *)",
+      "PowerShell(Start-Process \"http://localhost:5173\")"
+    ]
+  }
+}
